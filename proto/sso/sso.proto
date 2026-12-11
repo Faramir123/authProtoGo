@@ -8,6 +8,7 @@ service Auth {
     rpc Register (RegisterRequest) returns (RegisterResponse);
     rpc Login (LoginRequest) returns (LoginResponse);
     rpc IsAdmin (IsAdminRequest) returns (IsAdminResponse);
+    rpc SetUserIsAdmin (SetUserIsAdminRequest) returns (SetUserIsAdminResponse);
 }
 
 message RegisterRequest {
@@ -34,5 +35,13 @@ message IsAdminRequest {
 }
 
 message IsAdminResponse {
+    bool is_admin = 1;
+}
+
+message SetUserIsAdminRequest{
+    int64 user_id = 1;
+}
+
+message SetUserIsAdminResponse{
     bool is_admin = 1;
 }
